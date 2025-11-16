@@ -1,5 +1,5 @@
 # Stage 1: Build the app
-FROM eclipse-temurin:21-jdk AS builder
+FROM eclipse-temurin:21.0.1_12-jdk AS builder
 
 WORKDIR /app
 
@@ -15,7 +15,7 @@ RUN chmod +x mvnw
 RUN ./mvnw clean package -DskipTests
 
 # Stage 2: Run the app
-FROM eclipse-temurin:21-jdk
+FROM eclipse-temurin:21.0.1_12-jdk
 
 WORKDIR /app
 COPY --from=builder /app/target/*.jar app.jar
